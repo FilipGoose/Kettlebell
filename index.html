@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="da"><head><meta charset="utf-8">
+<title>Kettlebell hjemme</title>
+<meta name="claude:search" content="Træningsapp på dansk til korte helkropspas hjemme med én kettlebell. Man følger et program på 4 uger eller vælger et pas, og en minut-timer med animerede figurer styrer arbejde, pause og sideskift. Farven følger kettlebellens vægt. Også kendt som workout timer, intervaltimer, EMOM.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5aa9ff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kettlebell">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--c:#5aa9ff;--on:#15161a;--bg:light-dark(#fff,#15161a);--ink:light-dark(#15161a,#f4f3ef);--mut:light-dark(#5b5d66,#a9abb3);--line:light-dark(#dcdde1,#34363e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3,.big{font-stretch:115%;font-weight:800;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,50px)}h2{font-size:26px}h3{font-size:18px}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;min-height:44px;border:0;border-radius:10px;background:none;padding:8px 14px;font-weight:650}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.w{max-width:1080px;margin:auto;padding-inline:max(16px,4vw)}.mut{color:var(--mut)}[hidden]{display:none!important}
+.go{background:var(--on);color:#fff;font-size:18px;padding:14px 26px}.line{border:2px solid currentColor}
+.fig{display:block;width:100%;height:auto;overflow:visible}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#hero{background:var(--c);color:var(--on)}
+#hero .w{padding-block:calc(14px + env(safe-area-inset-top,0px)) 26px}.app{display:none}
+nav{display:flex;gap:4px;margin-inline:-10px;overflow-x:auto}nav button{padding:8px 10px;flex:none}nav [aria-current=page]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
+.hg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:center;margin-top:14px}
+.hg .fig{max-height:330px}.hg p{margin:10px 0 18px;max-width:46ch}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media(max-width:640px){.hg{grid-template-columns:1fr;gap:6px;margin-top:4px}.hg .fig{max-height:190px;order:-1}.hg .go{width:100%}#hero .w{padding-bottom:18px}.set:has(.seg)>div{display:grid;width:100%;gap:4px}.seg button{flex:1}
+.app{display:block;font-weight:800;font-stretch:115%}
+nav{position:fixed;z-index:5;inset:auto 0 0;margin:0;gap:0;background:var(--bg);color:var(--ink);border-top:1px solid var(--line);padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+nav button{flex:1;min-height:58px;padding:6px 2px;border-radius:0;font-size:15px}nav [aria-current=page]{text-decoration:none;box-shadow:inset 0 4px var(--c)}
+main.w{padding-top:12px;padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}}
+</style>
+<header id="hero"><div class="w">
+<div class="app">Kettlebell hjemme</div>
+<nav aria-label="Sider"><button data-tab="program">Program</button><button data-tab="pas">Alle pas</button><button data-tab="oevelser">Øvelser</button><button data-tab="log">Log</button></nav>
+<div class="hg" id="next"></div>
+</div></header>
+<style>
+main{padding-block:26px 70px}main section>h2{margin-bottom:4px}
+.set{display:flex;flex-wrap:wrap;gap:12px 28px;padding-block:16px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.set>div{display:flex;align-items:center;gap:8px}.set b{min-width:58px;text-align:center;font-size:20px}
+.sq{width:44px;padding:0;border:1.5px solid var(--line);font-size:22px}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}.seg button{border-radius:0;padding:8px 10px}.seg [aria-pressed=true]{background:var(--c);color:var(--on)}
+.wk{display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px 18px;padding-block:16px;border-bottom:1px solid var(--line)}
+.wk>ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.wk li button{width:100%;height:100%;text-align:left;border:1.5px solid var(--line);padding:12px;line-height:1.25}
+.wk li small{display:block;font-weight:450;margin-top:4px}.wk .done{background:var(--c);color:var(--on);border-color:var(--c)}.wk .cur{border:3px solid var(--ink)}
+@media(max-width:640px){.wk{grid-template-columns:1fr}.wk li button{padding:10px 8px;font-size:14px;hyphens:auto}.wk li small{font-size:13px}}
+.pas{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;padding-block:20px;border-bottom:1px solid var(--line);align-items:center}
+.pas .st{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;font-size:13px;line-height:1.25;text-align:center}
+.st .fig{background:color-mix(in srgb,var(--c) 28%,var(--bg));border-radius:10px;margin-bottom:5px}
+@media(max-width:480px){.pas .st{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pas .go,.end .go{background:var(--ink);color:var(--bg)}
+.ex{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:26px 22px;margin-top:18px}
+.ex .fig{background:var(--c);border-radius:14px;max-height:230px;margin-bottom:10px}.ex .fig,.st .fig{color:var(--ink)}.ex .fig{color:var(--on)}
+.ex ul{margin:6px 0;padding-left:18px}a{color:inherit;display:inline-block;padding-block:6px}
+.lg{display:grid;grid-template-columns:minmax(0,1fr) auto;padding-block:10px;border-bottom:1px solid var(--line);align-items:center}
+.nums{display:flex;gap:34px;margin:14px 0 18px}.nums .big{font-size:42px;display:block}
+.safe{margin-top:28px;max-width:66ch}
+</style>
+<main class="w">
+<section id="t-program">
+ <div class="set" id="settings"><div><span>Min kettlebell</span><button class="sq" data-kg="-2" aria-label="Lettere">−</button><b id="kg"></b><button class="sq" data-kg="2" aria-label="Tungere">+</button></div>
+ <div><label for="warm">Opvarmning, 3 min</label><input type="checkbox" id="warm" style="width:24px;height:24px;accent-color:var(--ink)"></div></div>
+ <h2>4 uger, 3 pas om ugen</h2><p class="mut">Hold gerne en hviledag mellem passene. Tryk på et pas for at starte det.</p>
+ <div id="plan"></div>
+ <p class="safe mut">Vælg en vægt, du har fuld kontrol over. Øv dødløft, før du svinger. Stop ved skarp smerte, og spørg læge eller fysioterapeut først, hvis du har en skade.</p>
+ <p class="row" style="margin-top:14px"><button class="line" id="again">Start programmet forfra</button><span id="againQ" hidden class="row">Loggen bliver gemt. <button class="line" id="againY">Ja, start forfra</button><button id="againN">Fortryd</button></span></p>
+</section>
+<section id="t-pas" hidden>
+ <div class="set"><div><span>Længde</span><div class="seg" id="rounds"></div></div><div><span>Tempo</span><div class="seg" id="tempo"></div></div></div>
+ <h2>Vælg et pas</h2><p class="mut">Hver øvelse fylder ét minut: først arbejde, så pause.</p><div id="list"></div>
+</section>
+<section id="t-oevelser" hidden><h2>Øvelser</h2><p class="mut">Figurerne viser bevægelsen forenklet. Linket går til den video, der gav idéen.</p><div class="ex" id="ex"></div></section>
+<section id="t-log" hidden><h2>Din træning</h2><div id="log"></div>
+ <div id="bk" hidden><h3 style="margin-top:28px">Backup</h3><p class="mut">Loggen ligger kun i denne browser. Gem en kopi, hvis du skifter telefon.</p><div class="row" style="margin-top:10px"><button class="line" id="bkS">Gem backup</button><button class="line" id="bkL">Hent backup</button><input type="file" id="bkF" accept=".json,application/json" hidden></div><p id="bkM" role="status"></p></div></section>
+</main>
+<style>
+#play{position:fixed;inset:0;z-index:9;background:var(--c);color:var(--on);display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,4vw,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(16px,4vw,env(safe-area-inset-left,0px));text-align:center;overflow:auto;overscroll-behavior:contain;user-select:none;-webkit-user-select:none}
+#play.rest{background:#15161a;color:#f4f3ef}
+#bar{display:flex;gap:3px;margin-top:8px}#bar i{flex:1;height:7px;border-radius:4px;background:currentColor;opacity:.22}#bar i.on{opacity:1}
+#play .top{display:flex;justify-content:space-between;align-items:center}
+#stage{position:relative;min-height:120px;margin-block:6px}#stage .fig{position:absolute;inset:0;width:100%;height:100%}
+#clock{font-size:clamp(84px,20vh,190px);font-weight:900;font-stretch:125%;line-height:.9;font-variant-numeric:tabular-nums}
+#name{font-size:clamp(26px,5vw,40px)}#cue{max-width:44ch;margin:6px auto;min-height:3em}#side{font-weight:800;font-size:20px;min-height:1.5em}
+.ctl{display:flex;justify-content:center;gap:10px;margin-top:8px}.ctl button{min-height:56px;flex:none}.ctl #pp{background:currentColor;min-width:110px;flex:0 1 220px;font-size:18px}.ctl #pp span{color:var(--c)}#play.rest #pp span{color:#15161a}
+@media(max-height:500px) and (orientation:landscape){#play{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) minmax(0,1.2fr);column-gap:20px}#play>:first-child{grid-column:1/-1}#stage{grid-row:2/4}#clock{font-size:26vh}#cue{min-height:0;margin:2px auto}}
+.end{position:fixed;inset:0;z-index:10;background:var(--bg);overflow:auto;display:grid;place-items:center;padding:24px 24px calc(24px + env(safe-area-inset-bottom,0px))}.end>div{max-width:480px;width:100%;display:grid;gap:16px}
+</style>
+<div id="play" role="dialog" aria-label="Træning" hidden>
+ <div><div class="top"><button id="quit">Afslut</button><span id="where"></span><button id="snd"></button></div><div id="bar"></div></div>
+ <div id="stage"></div>
+ <div><h2 id="name"></h2><div id="side" aria-live="polite"></div><div id="clock"></div><p id="cue"></p></div>
+ <div class="ctl"><button class="line" id="prev">Forrige</button><button id="pp"><span>Pause</span></button><button class="line" id="skip">Næste</button></div>
+</div>
+<div class="end" id="end" role="dialog" aria-label="Pas færdigt" hidden><div><h1 id="endT"></h1><p id="endP"></p><h3>Hvordan føltes vægten?</h3><div class="row" id="feel"><button class="line" data-f="let">For let</button><button class="line" data-f="passende">Passende</button><button class="line" data-f="tung">For tung</button></div><button id="noSave">Gem ikke</button></div></div>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+/* Figur: [hofte x,y, skulder x,y, fod1 x,y, fod2 x,y, hånd1 x,y, hånd2 x,y, kuglens vinkel] */
+const st=[60,64,60,36,56,110,64,110],hi=[45,76,68,58,56,110,64,110],sq=[45,91,62,68,56,110,66,110],lu=[56,82,58,54,80,110,30,104];
+const G=[72,48,72,48,90],GS=[74,80,74,80,90],GL=[70,66,70,66,90];
+const m1=[60,64,60,36,75,85,60,110],m2=[60,64,60,36,60,110,75,85],rk=[69,43,58,65,75],up=[61,7,58,65,200];
+const F={
+ doed:[[...hi,66,87,66,87,90],[...st,63,66,63,66,90]],
+ swing:[[...hi,46,79,46,79,150],[...st,89,42,89,42,0]],
+ goblet:[[...st,...G],[...sq,...GS]],
+ taa:[[...sq,...GS],[60,57,60,29,56,103,64,103,72,41,72,41,90]],
+ racksq:[[...st,...rk],[...sq,72,75,60,92,75]],
+ ro:[[44,69,69,55,68,110,34,108,69,84,66,84,90],[44,69,69,55,68,110,34,108,58,66,66,84,90]],
+ pres:[[...st,...rk],[...st,...up]],
+ clean:[[...hi,66,87,60,84,90],[...st,...rk]],
+ cp:[[...hi,66,87,60,84,90],[...st,...rk],[...st,...up],[...st,...rk]],
+ march:[[...st,...G],[...m1,...G],[...st,...G],[...m2,...G]],
+ omarch:[[...st,...up],[...m1,...up],[...st,...up],[...m2,...up]],
+ arm:[[62,91,90,83,17,106,20,106,89,110,86,110,null],[63,102,91,100,17,106,20,106,89,110,86,110,null]],
+ planke:[[62,95,89,91,17,106,20,106,103,110,100,110,null],[62,94,89,90,17,106,20,106,103,110,100,110,null]],
+ verden:[[...st,76,60,76,60,90],[...st,60,66,62,64,90],[...st,44,60,44,60,90],[...st,60,66,62,64,90]],
+ rotl:[[...st,...G],[...lu,86,64,86,64,45]],
+ lunge:[[...st,...G],[...lu,...GL]],
+ rdl:[[...st,62,66,56,65,90],[55,66,82,60,58,110,12,60,80,89,74,86,90]],
+ grav:[[50,72,67,50,48,110,74,110,50,74,54,72,140],[60,64,62,36,48,110,74,110,84,24,82,27,-40]],
+ halo:[[...st,73,26,73,26,-90],[...st,60,10,60,10,-90],[...st,46,26,46,26,-90],[...st,60,10,60,10,-90]],
+ thr:[[...sq,...GS],[...st,63,7,63,7,-90]],
+ curl:[[...st,64,65,64,65,90],[...st,75,42,75,42,60]],
+ tri:[[...st,46,27,46,27,120],[...st,60,7,60,7,-90]],
+ high:[[...st,64,65,64,65,90],[...st,73,40,73,40,90]]
+};
+const D=(n,r,s,c,src)=>({n,r,s,c,src});
+const V={a:['De7JnwwJjnZ','jeremyfunctionalfit'],b:['DhknEfWhNst','docsfitness_nj'],c:['DhQrRDJKnhi','jeremyfunctionalfit'],d:['DgnNdFWqaQ8','jeremyfunctionalfit'],e:['Dd1R8HRzLus','officialadamhahn'],f:['Dgf1o_ipkkE','ethanschwan'],g:['Dba-hMcIB4N','garrettmerrill_'],h:['DhgQ4xRSOII','60day6pac']};
+const E={
+ doed:D('Dødløft','8–10',0,['Skub hoften bagud, hold ryggen lang','Pres gulvet væk, og spænd ballerne i toppen'],'b'),
+ swing:D('Swing','12–15',0,['Kraften kommer fra et hurtigt hoftestræk, ikke armene','Kuglen svæver til brysthøjde, ryggen er lang'],'a'),
+ goblet:D('Goblet squat','8–10',0,['Hold kuglen tæt på brystet','Knæene følger tæerne, hælene bliver i gulvet'],'d'),
+ taa:D('Squat til tåhævning','8–10',0,['Kom roligt op fra squat og videre op på tæerne','Hold balancen et øjeblik i toppen'],'f'),
+ racksq:D('Squat med kuglen i rack','5–6 pr. side',1,['Kuglen hviler på underarmen, håndleddet er lige','Hold overkroppen rank, selvom vægten er skæv'],'c'),
+ ro:D('Roning','6–8 pr. side',1,['Støt den frie hånd på låret','Træk albuen mod hoften uden at vride'],'d'),
+ pres:D('Skulderpres','5–6 pr. side',1,['Spænd mave og baller, før du presser','Pres lige op, og sænk langsomt'],'d'),
+ clean:D('Clean','5 pr. side',1,['Hold kuglen tæt på kroppen','Før hånden rundt om kuglen, så den ikke slår'],'b'),
+ cp:D('Clean og pres','4–5 pr. side',1,['Clean til rack, find ro, pres op','Tilbage til rack, før kuglen går ned igen'],'c'),
+ march:D('March med kugle','20 skridt',0,['Løft knæet til hoftehøjde','Stå rank, og undgå at læne dig bagud'],'a'),
+ omarch:D('March med kuglen over hovedet','8 skridt pr. side',1,['Armen er strakt, og ribbenene holdes nede','Gå over til rack, hvis skulderen driller'],'c'),
+ arm:D('Armbøjninger','5–10',0,['Kroppen er lige fra hoved til hæl','Tag knæene i gulvet, hvis formen glipper'],'b'),
+ planke:D('Planke','hold',0,['Albuer under skuldre, spænd baller og mave','Træk vejret roligt hele tiden'],'d'),
+ verden:D('Rundt om kroppen','10 pr. retning',2,['Skift hånd foran og bagved','Bevæg kuglen langsomt, og hold hoften stille'],'e'),
+ rotl:D('Lunge med rotation','4–5 pr. side',1,['Drej overkroppen over det forreste ben','Drej fra brystkassen, ikke fra knæet'],'e'),
+ lunge:D('Lunge','5–6 pr. side',1,['Træd roligt ud, og sænk det bageste knæ','Pres fra hele den forreste fod'],'f'),
+ rdl:D('Dødløft på ét ben','5–6 pr. side',1,['Hold hofterne lige, og bøj let i standbenet','Hold en finger på væggen, hvis balancen driller'],'f'),
+ grav:D('Gravemaskinen','5–6 pr. side',1,['Før kuglen fra hoften og skråt op, som med en skovl','Lad fødder og hofte dreje med'],'f'),
+ halo:D('Halo','5 pr. retning',2,['Før kuglen tæt rundt om hovedet','Hold ribben og hofte i ro'],'g'),
+ thr:D('Thruster','6–8',0,['Squat ned, og brug farten fra benene til presset','Fang vægten blødt på vej ned'],'g'),
+ curl:D('Curl','10–12',0,['Hold om hornene med albuerne ind til siden','Sænk langsommere, end du løfter'],'h'),
+ tri:D('Tricepsstræk','8–10',0,['Albuerne peger fremad og bliver stille','Vælg en let vægt, og hold godt fast'],'h'),
+ high:D('Højt træk','10–12',0,['Albuerne fører, kuglen følger tæt på kroppen','Stop ved brysthøjde'],'h')
+};
+const W={
+ start:{n:'Første løft',e:['doed','ro','goblet','clean','arm'],v:'b'},
+ grund:{n:'Grundpakken',e:['swing','goblet','pres','ro','march'],v:'a'},
+ ben:{n:'Ben og balance',e:['taa','rdl','arm','lunge','grav'],v:'f'},
+ clean:{n:'Clean og pres',e:['cp','racksq','swing','omarch','planke'],v:'c'},
+ rundt:{n:'Rundt om kroppen',e:['verden','swing','cp','goblet','rotl'],v:'e'},
+ halo:{n:'Halo og thruster',e:['halo','rotl','thr','ro','planke'],v:'g'},
+ arme:{n:'Armbonus',e:['curl','high','tri'],v:'h'}
+};
+const T={rolig:[30,30],mellem:[40,20],haard:[45,15]},TN={rolig:'Rolig 30/30',mellem:'Mellem 40/20',haard:'Hård 45/15'};
+const P=[[2,'rolig','Lær grebene',['start','ben','start']],[3,'rolig','Lidt længere',['grund','ben','grund']],[3,'mellem','Mere tempo',['clean','halo','rundt']],[4,'mellem','Fuld længde',['rundt','clean','halo']]];
+const plan=P.flatMap(([r,t,,ws],w)=>ws.map(id=>({r,t,id,w})));
+
+/* figur */
+const ik=(a,b,l1,l2,s)=>{let dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1,c=Math.min(d,l1+l2-.01),x=(l1*l1-l2*l2+c*c)/(2*c),h=Math.sqrt(Math.max(0,l1*l1-x*x));return[a[0]+dx/d*x-dy/d*h*s,a[1]+dy/d*x+dx/d*h*s]};
+const draw=(k,q,bell=1)=>{
+ const[px,py,sx,sy,ax,ay,bx,by,hx,hy,ix,iy,an]=q,Pp=[px,py],S=[sx,sy],L=Math.hypot(sx-px,sy-py),ux=(sx-px)/L,uy=(sy-py)/L,s=k==='high'?-1:1;
+ const p=(...z)=>z.map(v=>v[0].toFixed(1)+','+v[1].toFixed(1)).join(' ');
+ const leg=f=>p(Pp,ik(Pp,f,24,23.5,-1),f,f[1]>100?[f[0]+8,112]:[f[0]+3,f[1]+7]),arm=h=>p(S,ik(S,h,15,15,s),h);
+ let b='';if(an!=null&&bell){const r=an*Math.PI/180,cx=hx+Math.cos(r)*11,cy=hy+Math.sin(r)*11;b=`<g transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${(an-90).toFixed(0)})"><path d="M-5-5 L-5.5-11 Q-5-13.5 0-13.5 Q5-13.5 5.5-11 L5-5" fill="none" stroke="currentColor" stroke-width="3"/><circle r="8.5" fill="#fff" stroke="currentColor" stroke-width="3"/></g>`}
+ const pl=(z,w,o)=>`<polyline points="${z}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${o}"/>`;
+ return `<path d="M6 116H114" stroke="currentColor" stroke-width="2" opacity=".35"/>`+pl(leg([bx,by]),7,.42)+pl(arm([ix,iy]),5.5,.42)+pl(p(Pp,S),11,1)+pl(leg([ax,ay]),7.5,1)+`<circle cx="${(sx+ux*13).toFixed(1)}" cy="${(sy+uy*13).toFixed(1)}" r="7.5" fill="currentColor"/>`+b+pl(arm([hx,hy]),5.5,1)};
+const mix=(k,t)=>{const f=F[k],n=f.length,i=Math.floor(t)%n,u=Math.min(1,(t%1)*1.25),e=u*u*(3-2*u),a=f[i],b=f[(i+1)%n];return a.map((v,j)=>v==null?null:v+(b[j]-v)*e)};
+const fig=(k,o={})=>`<svg class="fig" viewBox="0 -14 120 132" role="img" aria-label="${esc(E[k].n)}" data-k="${k}" data-b="${o.bare?0:1}" ${o.still?'':'data-a'}>${draw(k,F[k][1],!o.bare)}</svg>`;
+const calm=matchMedia('(prefers-reduced-motion:reduce)');let lastF=0;
+const loop=n=>{requestAnimationFrame(loop);if(n-lastF<33||calm.matches||(ses&&ses.paused))return;lastF=n;
+ for(const s of document.querySelectorAll('svg[data-a]')){const r=s.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight)continue;if(ses&&!$('play').contains(s))continue;s.innerHTML=draw(s.dataset.k,mix(s.dataset.k,n/(s.dataset.k==='swing'?700:1000)),+s.dataset.b)}};
+
+/* gemte data */
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem('kb-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('kb-'+k,JSON.stringify(v))}catch{}}};
+const o=Object.assign({kg:12,warm:true,r:2,t:'rolig',snd:true},LS.get('opt',{}));let log=LS.get('log',[]),col=null,ses=null,wait=null;
+const save=()=>{LS.set('opt',o);LS.set('log',log)};
+const put=async e=>{if(!col)return;try{const{s,...d}=e;await col.doc(e.id).set(d);e.s=1;save()}catch{}};
+const add=e=>{e.id='l'+Date.now().toString(36);e.at=Date.now();log.push(e);save();put(e);render()};
+const del=async id=>{log=log.filter(e=>e.id!==id);save();render();try{await col?.doc(id).delete()}catch{}};
+(async()=>{try{const c=window.claude;if(!c?.use)return;const[db,user]=await Promise.all([c.use('db'),c.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;col=db.collection('data/users/'+id);
+ col.onSnapshot(s=>{if(s.metadata?.fromCache)return;const r=s.docs.map(d=>({...d.data(),id:d.id,s:1})),h=new Set(r.map(e=>e.id)),mine=log.filter(e=>!e.s&&!h.has(e.id));log=[...r,...mine].sort((a,b)=>a.at-b.at);save();render();mine.forEach(put)},()=>{})}catch{}})();
+const cyc=()=>{let c=Math.max(0,...log.map(e=>+e.c||0));const f=c=>new Set(log.filter(e=>e.p!=null&&(+e.c||0)===c).map(e=>+e.p));let d=f(c);if(d.size>=plan.length){c++;d=f(c)}return{c,d}};
+
+/* visning */
+const COL=[[8,'#ff8fb8'],[12,'#5aa9ff'],[16,'#ffc917'],[20,'#b79aff'],[24,'#58c97f'],[28,'#ff9838'],[99,'#ff7561']];
+const mins=(id,r)=>W[id].e.length*r+(o.warm?3:0);let tab='program';
+const render=()=>{
+ const cc=COL.find(c=>o.kg<=c[0])[1];document.documentElement.style.setProperty('--c',cc);document.querySelector('meta[name=theme-color]').content=cc;
+ $('kg').textContent=o.kg+' kg';$('warm').checked=o.warm;
+ const{c,d}=cyc(),i=plan.findIndex((_,n)=>!d.has(n)),x=plan[i];
+ $('next').innerHTML=`<div><h1>${esc(W[x.id].n)}</h1><p>Uge ${x.w+1}, pas ${i%3+1}. ${mins(x.id,x.r)} minutter for hele kroppen: ${W[x.id].e.map(k=>E[k].n.toLowerCase()).join(', ')}.</p><button class="go" data-plan="${i}">Start pas</button></div>${fig(W[x.id].e[0])}`;
+ $('plan').innerHTML=P.map(([r,t,n],w)=>`<div class="wk"><div><h3>Uge ${w+1}</h3><span class="mut">${n}<br>${T[t][0]} sek. arbejde<br>${T[t][1]} sek. pause</span></div><ul>${plan.map((q,j)=>q.w!==w?'':`<li><button data-plan="${j}" class="${d.has(j)?'done':j===i?'cur':''}">${esc(W[q.id].n)}<small>${mins(q.id,q.r)} min${d.has(j)?', klaret':j===i?', næste':''}</small></button></li>`).join('')}</ul></div>`).join('');
+ $('rounds').innerHTML=[2,3,4].map(r=>`<button data-r="${r}" aria-pressed="${o.r===r}">${r} runder</button>`).join('');
+ $('tempo').innerHTML=Object.keys(T).map(t=>`<button data-t="${t}" aria-pressed="${o.t===t}">${TN[t]}</button>`).join('');
+ $('list').innerHTML=Object.entries(W).map(([id,w])=>`<div class="pas"><div><h3>${w.n}</h3><span class="mut">${mins(id,o.r)} min${o.warm?' med opvarmning':''}. ${id==='arme'?'Ikke helkrop, brug det som tillæg. ':''}Inspireret af @${V[w.v][1]}</span></div><button class="go" data-w="${id}">Start</button><div class="st">${w.e.map(k=>`<div>${fig(k,{still:1})}${E[k].n}</div>`).join('')}</div></div>`).join('');
+ const L=log.filter(e=>e.w&&W[e.w]).reverse(),wk=Date.now()-6048e5;
+ $('log').innerHTML=L.length?`<div class="nums"><div><span class="big">${L.length}</span>pas i alt</div><div><span class="big">${L.filter(e=>e.at>wk).length}</span>seneste 7 dage</div><div><span class="big">${L.reduce((a,e)=>a+(+e.m||0),0)}</span>minutter</div></div>`+L.map(e=>`<div class="lg"><div><b>${W[e.w].n}</b><br><span class="mut">${new Date(+e.at).toLocaleDateString('da-DK',{weekday:'short',day:'numeric',month:'short'})}, ${esc(e.m)} min, ${esc(e.kg)} kg, vægten føltes ${esc({let:'let',tung:'tung'}[e.f]||'passende')}</span></div><button data-del="${esc(e.id)}">Slet</button></div>`).join(''):`<p class="safe">Her samler vi dine pas. Når du har gennemført det første, kan du se dato, minutter og vægt.</p>`;
+};
+const show=t=>{tab=['program','pas','oevelser','log'].includes(t)?t:'program';for(const s of document.querySelectorAll('main section'))s.hidden=s.id!=='t-'+tab;for(const b of document.querySelectorAll('nav button'))b.dataset.tab===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');$('next').hidden=tab!=='program'};
+$('ex').innerHTML=Object.entries(E).map(([k,e])=>`<div>${fig(k)}<h3>${e.n}</h3><span class="mut">Mål: ${e.r}</span><ul>${e.c.map(c=>`<li>${c}</li>`).join('')}</ul><a href="https://www.instagram.com/p/${V[e.src][0]}/" target="_blank" rel="noopener">Videoen fra @${V[e.src][1]}</a></div>`).join('');
+
+/* timer */
+let ac=null,lock=null;
+const beep=(f=660,d=.12,w=0)=>{if(!o.snd||!ac)return;try{const s=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+w;s.frequency.value=f;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(g).connect(ac.destination);s.start(t);s.stop(t+d)}catch{}};
+const buzz=p=>{try{navigator.vibrate?.(p)}catch{}};
+const build=(id,r,t)=>{const s=[{k:W[id].e[0],s:8,rest:1,n:'Gør dig klar',c:'Find plads omkring dig.'}];
+ if(o.warm){s[0].k='march';s[0].bare=1;for(const[k,n,c,b]of[['march','March på stedet','Løft knæene, og få pulsen op.',1],['doed','Hoftebøj uden vægt','Skub hoften bagud, og rejs dig helt op.',1],['goblet','Squat uden vægt','Gå så dybt, som det føles godt.',1],['halo','Rolig halo','Skift retning undervejs.',0]])s.push({k,s:45,n,c,bare:b,wu:1})}
+ for(let i=0;i<r;i++)W[id].e.forEach((k,j)=>{const e=E[k];s.push({k,s:T[t][0],n:e.n,c:e.c[i%2]+'.',side:e.s,r:i+1,g:e.r});
+  const nk=W[id].e[j+1]||W[id].e[0];if(i<r-1||j<W[id].e.length-1)s.push({k:nk,s:T[t][1],rest:1,n:'Pause',c:'Næste: '+E[nk].n,r:i+1})});return s};
+const start=(id,r,t,p=null,at=0,left)=>{try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}
+ ses={id,r,t,p,q:build(id,r,t),i:0,paused:false};$('play').hidden=false;document.body.style.overflow='hidden';
+ $('bar').innerHTML=ses.q.filter(s=>!s.rest).map(()=>'<i></i>').join('');$('snd').textContent=o.snd?'Lyd til':'Lyd fra';go(at,left);wake()};
+const wake=async()=>{try{lock=await navigator.wakeLock?.request('screen')}catch{}};
+document.addEventListener('visibilitychange',()=>{if(ses&&!document.hidden)wake()});
+const go=(i,left)=>{if(i>=ses.q.length)return finish();ses.i=Math.max(0,i);const s=ses.q[ses.i];ses.left=left??s.s;ses.end=performance.now()+ses.left*1e3;ses.last=-1;ses.sw=s.side&&ses.left<=s.s/2;
+ $('play').classList.toggle('rest',!!s.rest);$('stage').innerHTML=fig(s.k,{bare:s.bare});$('name').textContent=s.n;$('cue').textContent=(s.g&&s.g!=='hold'?'Mål: '+s.g+'. ':'')+s.c;$('where').textContent=s.r?`Runde ${s.r} af ${ses.r}`:s.wu?'Opvarmning':'';
+ const n=ses.q.slice(0,ses.i+1).filter(x=>!x.rest).length;[...$('bar').children].forEach((b,j)=>b.classList.toggle('on',j<n));side(s);if(left==null&&ses.i)s.rest?(beep(440,.35),buzz(120)):(beep(990,.4),buzz([80,60,80]));tick()};
+const side=s=>$('side').textContent=!s.side?'':s.side===2?(ses.sw?'Skift retning':'Første retning'):(ses.sw?'Skift side':'Første side');
+const tick=()=>{if(!ses||ses.paused)return;ses.left=(ses.end-performance.now())/1e3;const s=ses.q[ses.i],n=Math.max(0,Math.ceil(ses.left));if(ses.left<=0)return go(ses.i+1);
+ if(n!==ses.last){ses.last=n;$('clock').textContent=n;if(n<=3)beep(660);if(s.side&&!ses.sw&&ses.left<=s.s/2){ses.sw=true;side(s);beep(880,.15);beep(880,.15,.2);buzz([60,60,60])}}};
+setInterval(tick,100);
+const pause=v=>{ses.paused=v;if(!v)ses.end=performance.now()+ses.left*1e3;$('pp').firstChild.textContent=v?'Fortsæt':'Pause'};
+const close=()=>{ses=null;$('play').hidden=true;document.body.style.overflow='';$('pp').firstChild.textContent='Pause';try{lock?.release()}catch{}lock=null};
+const finish=()=>{const{id,r,p}=ses;wait={w:id,m:mins(id,r),p,c:cyc().c,kg:o.kg};beep(660,.2);beep(880,.2,.2);beep(1100,.5,.4);close();$('endT').textContent='Godt klaret';$('endP').textContent=`${W[id].n}, ${wait.m} minutter med ${o.kg} kg. Vælg et svar for at gemme passet.`;$('end').hidden=false};
+
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.tab){show(d.tab);try{history.replaceState(null,'','#'+d.tab)}catch{}scrollTo(0,0)}
+ else if(d.kg){o.kg=Math.min(48,Math.max(4,o.kg+ +d.kg));save();render()}
+ else if(d.plan){const q=plan[d.plan];start(q.id,q.r,q.t,+d.plan)}
+ else if(d.w)start(d.w,o.r,o.t);
+ else if(d.r){o.r=+d.r;save();render()}else if(d.t){o.t=d.t;save();render()}
+ else if(d.del)del(d.del);
+ else if(d.f){const e=wait;wait=null;$('end').hidden=true;if(e)add({...e,f:d.f})}
+ else switch(b.id){case'noSave':wait=null;$('end').hidden=true;break;case'quit':close();break;case'pp':pause(!ses.paused);break;case'skip':pause(false);go(ses.i+1);break;
+  case'prev':{pause(false);let i=ses.i;if(ses.q[i].s-ses.left<3)do i--;while(i>0&&ses.q[i].rest);go(Math.max(0,i));break}
+  case'snd':o.snd=!o.snd;save();b.textContent=o.snd?'Lyd til':'Lyd fra';break;
+  case'again':$('againQ').hidden=false;break;case'againN':$('againQ').hidden=true;break;case'againY':$('againQ').hidden=true;add({c:cyc().c+1});scrollTo(0,0)}
+});
+$('warm').addEventListener('change',e=>{o.warm=e.target.checked;save();render()});
+document.addEventListener('keydown',e=>{if(!ses)return;if(e.code==='Space'){e.preventDefault();pause(!ses.paused)}if(e.key==='ArrowRight')$('skip').click();if(e.key==='ArrowLeft')$('prev').click()});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+render();show(location.hash.slice(1));requestAnimationFrame(loop);
+/* Egen side (GitHub Pages): backup og offline */
+if(!window.claude){$('bk').hidden=false;
+ $('bkS').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'kettlebell',opt:o,log})],{type:'application/json'}));a.download='kettlebell-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)};
+ $('bkL').onclick=()=>$('bkF').click();
+ $('bkF').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(d.app!=='kettlebell'||!Array.isArray(d.log))throw 0;const h=new Set(log.map(x=>x.id)),n=d.log.filter(x=>x&&typeof x.id==='string'&&Number.isFinite(x.at)&&!h.has(x.id));log=[...log,...n].sort((a,b)=>a.at-b.at);save();render();$('bkM').textContent='Backup hentet, '+n.filter(x=>x.w).length+' nye pas.'}catch{$('bkM').textContent='Filen kunne ikke læses. Vælg en backup fra denne app.'}e.target.value=''};
+ if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({ses:ses&&{id:ses.id,r:ses.r,t:ses.t,p:ses.p,i:ses.i,left:ses.left},wait}));
+const back=d=>{if(d?.ses&&W[d.ses.id]){const s=d.ses;start(s.id,s.r,s.t,s.p,s.i,s.left);pause(true)}else if(d?.wait){wait=d.wait;$('endT').textContent='Godt klaret';$('endP').textContent='Vælg et svar for at gemme passet.';$('end').hidden=false}};
+hot?.ready?hot.ready(back):back(hot?.data);
+}
+</script></body></html>
